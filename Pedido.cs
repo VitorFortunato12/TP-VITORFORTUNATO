@@ -32,9 +32,9 @@ class Pedido
 
     public void AdicionarItemPedido(ItemPedido itemPedido)
     {
-        if(itemPedido != null && itemPedido.Quantidade > 0)
+        if( itemPedido != null && itemPedido.Produto!= null && itemPedido.Quantidade > 0)
         {
-            for(int i=0; i < itens.Count(); i++)
+            for(int i=0; i < itens.Count; i++)
             {
                 if(itens[i].Produto.Id == itemPedido.Produto.Id)
                 {
@@ -44,5 +44,25 @@ class Pedido
             }
             itens.Add(itemPedido);
         }
+    }
+
+    public double CalcularValorTotal()
+    {
+        double total = 0;
+        foreach (ItemPedido item in itens)
+        {
+            total += item.CalcularValorTotal();
+        }
+        return total;
+    }
+
+    public double CalcularPesoTotal()
+    {
+        double total = 0;
+        foreach (ItemPedido item in itens)
+        {
+            total += item.CalcularPesoTotal();
+        }
+        return total;
     }
 }

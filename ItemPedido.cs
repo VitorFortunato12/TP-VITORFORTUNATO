@@ -22,7 +22,7 @@ class ItemPedido
         set { produto = value; }
     }
 
-    public double CalcularTotal()
+    public double CalcularValorTotal()
     {
         double result = quantidade * produto.Preco;
         return result;
