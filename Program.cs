@@ -30,6 +30,46 @@ class Program
         }
     }
 
+    static Pedido CadastrarPedido(CatalogoProdutos catalogo, int idPedido)
+    {
+        Console.WriteLine("DIGITE O NOME DO CLIENTE:");
+        string nomeCliente = Console.ReadLine();
+        Console.WriteLine("DIGITE O ENDEREÇO DO CLIENTE:");
+        string endereco = Console.ReadLine();
+
+        Pedido pedido = new Pedido(idPedido, nomeCliente, endereco);
+
+        while (true)
+        {
+            Console.WriteLine("DIGITE O SKU DO PRODUTO (OU 'SAIR' PARA FINALIZAR):");
+            string sku = Console.ReadLine();
+
+            if (sku.ToUpper() == "SAIR")
+            {
+                break;
+            }
+
+            Produto produto = catalogo.BuscarPorId(sku);
+            if (produto == null)
+            {
+                Console.WriteLine("PRODUTO NÃO ENCONTRADO!");
+                continue;
+            }
+
+            Console.WriteLine("DIGITE A QUANTIDADE:");
+            int quantidade = int.Parse(Console.ReadLine());
+
+            ItemPedido itemPedido = new ItemPedido(produto, quantidade);
+            pedido.AdicionarItemPedido(itemPedido);
+        }
+
+        double valorTotal = pedido.CalcularValorTotal();
+        double pesoTotal = pedido.CalcularPesoTotal();
+        Console.WriteLine($"PEDIDO CADASTRADO COM SUCESSO! VALOR TOTAL: {valorTotal:C}, PESO TOTAL: {pesoTotal}g");
+
+        return pedido;
+    }
+
     static void Main(string[] args)
     {
         try

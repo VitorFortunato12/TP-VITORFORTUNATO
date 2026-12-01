@@ -33,6 +33,8 @@ class CatalogoProdutos
         }
     }
 
+
+    //Deve verificar se exite ou nao produto na classe!!! - ARUMAR -
     public Produto BuscarPorId(string id)
     {
         if (string.IsNullOrWhiteSpace(id))
