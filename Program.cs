@@ -76,8 +76,9 @@ class Program
         {
             // Carregar o catálogo de produtos a partir do arquivo CSV
             CatalogoProdutos catalogo = new CatalogoProdutos();
-            catalogo.CarregarArq(@"C:\Users\vitor.fortunato\Desktop\TP-VITORFORTUNATO\bin\Debug\net10.0\produtos_catalogo.csv");
+            catalogo.CarregarArq(@"C:\Users\vitor\OneDrive\Área de Trabalho\TP-VITORFORTUNATO\bin\Debug\net10.0\produtos_catalogo.csv");
 
+            RotaEntrega rotaEntrega = new RotaEntrega("João Silva");
             
             Fila filaPedidos = new Fila();
             int proximoIdPedido = 1;
@@ -94,6 +95,9 @@ class Program
                 Console.WriteLine("2- CADASTRAR PRODUTO");
                 Console.WriteLine("3- CADASTRAR PEDIDO");
                 Console.WriteLine("4- MOSTRAR FILA DE PEDIDOS");
+                Console.WriteLine("5- DESPACHAR PRÓXIMO PEDIDO");
+                Console.WriteLine("6- MOSTRAR ROTA DE ENTREGA");
+                Console.WriteLine("7- ALTERAR PRIORIDADE NA ROTA DE ENTREGA:");
                 Console.WriteLine("==================================");
                 Console.WriteLine();
                 opcao = int.Parse(Console.ReadLine());
@@ -142,6 +146,49 @@ class Program
                         filaPedidos.Mostrar();
                         break;
 
+                    case 5:
+                        if (!filaPedidos.EstaVazia())
+                        {
+                            Pedido pedidoDespachado = filaPedidos.Remover();
+                            rotaEntrega.AdicionarPedido(pedidoDespachado);
+                            Console.WriteLine($"PEDIDO {pedidoDespachado.Id_Pedido} DESPACHADO COM SUCESSO!");
+                        }
+                        else
+                        {
+                            Console.WriteLine("NÃO HÁ PEDIDOS NA FILA PARA DESPACHAR.");
+                        }
+                        break;
+                    
+                    case 6:
+                        rotaEntrega.MostrarRota();
+                        break;
+                    
+                    case 7:
+                        Console.WriteLine("DIGITE O ID DO PEDIDO PARA ALTERAR A PRIORIDADE:");
+                        int idPedido = int.Parse(Console.ReadLine());
+                        Console.WriteLine("DIGITE 1 PARA SUBIR PRIORIDADE OU 2 PARA DESCER PRIORIDADE:");
+                        int acao = int.Parse(Console.ReadLine());
+
+                        bool sucesso = false;
+                        if (acao == 1)
+                        {
+                            sucesso = rotaEntrega.SubirPrioridade(idPedido);
+                        }
+                        else if (acao == 2)
+                        {
+                            sucesso = rotaEntrega.DescerPrioridade(idPedido);
+                        }
+
+                        if (sucesso)
+                        {
+                            Console.WriteLine($"PRIORIDADE DO PEDIDO {idPedido} ALTERADA COM SUCESSO!");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"NÃO FOI POSSÍVEL ALTERAR A PRIORIDADE DO PEDIDO {idPedido}. VERIFIQUE SE O ID ESTÁ CORRETO.");
+                        }
+                        break;
+
                     default:
                         Console.WriteLine("Opcao Invalida");
                         break;
@@ -154,7 +201,7 @@ class Program
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Ocorreu um erro: {ex.Message}");
+            Console.WriteLine($"Ocorreu um erro: {ex.ToString()}");
         }
     }
 }

@@ -5,9 +5,9 @@ class LogLogistica
 {
     private string caminho;
 
-    public LogLogistica(string caminho = @"C:\Users\vitor.fortunato\Desktop\TP-VITORFORTUNATO\bin\Debug\net10.0\log_logistica.txt")
+    public LogLogistica(string caminho = "log_logistica.txt")
     {
-        this.caminho = caminho;
+        this.caminho = Path.Combine(AppContext.BaseDirectory, caminho);
     }
 
     public void Registrar(string mensagem)

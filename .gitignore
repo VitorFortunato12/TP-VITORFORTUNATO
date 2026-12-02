@@ -1,0 +1,4 @@
+# Cache local do Visual Studio
+.vs/
+
+# Arquivos gerados pela compilacao do .NET

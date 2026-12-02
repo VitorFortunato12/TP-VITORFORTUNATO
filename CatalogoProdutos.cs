@@ -61,6 +61,6 @@ class CatalogoProdutos
         string linha = $"{produto.Id};{produto.Nome};{produto.Categoria};{produto.Preco.ToString(CultureInfo.InvariantCulture)};{produto.Gramas.ToString(CultureInfo.InvariantCulture)}";
         File.AppendAllText(caminho, linha + Environment.NewLine);
         catalogo.Add(produto.Id, produto);
-        log.Registrar($"PRODUTO CADASTRADA COM SUCESSO | {produto.Id} | {produto.Nome}");
+        log.Registrar($"PRODUTO CADASTRADO | {produto.Id} | {produto.Nome}");
     }
 }

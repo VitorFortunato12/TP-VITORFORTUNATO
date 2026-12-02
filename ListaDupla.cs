@@ -7,6 +7,8 @@ class ListaDupla
     private NoRota atual;
     private int quantidade;
 
+    private LogLogistica log;
+
     public ListaDupla()
     {
         primeiro = new NoRota();
@@ -222,6 +224,7 @@ class ListaDupla
                 {
                     atual = no;
                 }
+                log.Registrar($"ROTA ALTERADA | PEDIDO {idPedido} | SUBIU NA PRIORIDADE");
 
                 return true;
             }
@@ -255,7 +258,7 @@ class ListaDupla
                 {
                     atual = no;
                 }
-
+                log.Registrar($"ROTA ALTERADA | PEDIDO {idPedido} | DESCEU NA PRIORIDADE");
                 return true;
             }
         }

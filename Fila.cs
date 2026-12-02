@@ -8,11 +8,13 @@ class Fila
     public Fila(int tamanho)
     {
         Inicializar(tamanho);
+        this.log = new LogLogistica();
     }
     public void Inicializar(int tamanho)
     {
         array = new Pedido[tamanho + 1];
         primeiro = ultimo = 0;
+        this.log = new LogLogistica();
     }
     public void Inserir(Pedido x)
     {
@@ -33,6 +35,11 @@ class Fila
         Pedido resp = array[primeiro];
         primeiro = (primeiro + 1) % array.Length;
         return resp;
+    }
+
+    public bool EstaVazia()
+    {
+        return primeiro == ultimo;
     }
 
     public void Mostrar()
