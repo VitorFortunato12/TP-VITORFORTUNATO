@@ -65,4 +65,9 @@ class Pedido
         }
         return total;
     }
+
+    public bool TemItens()
+    {
+        return itens.Count > 0;
+    }
 }

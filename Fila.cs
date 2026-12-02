@@ -2,17 +2,19 @@ class Fila
 {
     private Pedido[] array;
     private int primeiro, ultimo;
-    public Fila() { inicializar(5); }
+    private LogLogistica log;
+
+    public Fila() { Inicializar(5); }
     public Fila(int tamanho)
     {
-        inicializar(tamanho);
+        Inicializar(tamanho);
     }
-    public void inicializar(int tamanho)
+    public void Inicializar(int tamanho)
     {
         array = new Pedido[tamanho + 1];
         primeiro = ultimo = 0;
     }
-    public void inserir(Pedido x)
+    public void Inserir(Pedido x)
     {
         if (((ultimo + 1) % array.Length) == primeiro)
         {
@@ -20,8 +22,9 @@ class Fila
         }
         array[ultimo] = x;
         ultimo = (ultimo + 1) % array.Length;
+        log.Registrar($"PEDIDO ENFILEIRADO | {x.Id_Pedido} | {x.NomeCliente} | {x.Endereco} ");
     }
-    public Pedido remover()
+    public Pedido Remover()
     {
         if (primeiro == ultimo)
         {
@@ -32,15 +35,33 @@ class Fila
         return resp;
     }
 
-    public void mostrar()
+    public void Mostrar()
     {
+        if (primeiro == ultimo)
+        {
+            Console.WriteLine("Nenhum pedido aguardando despacho.");
+            return;
+        }
+
         int i = primeiro;
-        Console.Write("[");
+        int posicao = 1;
+
         while (i != ultimo)
         {
-            Console.Write(array[i].ToString() + " ");
+            Pedido pedido = array[i];
+
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine($"Posição na fila: {posicao}");
+            Console.WriteLine($"Pedido: {pedido.Id_Pedido}");
+            Console.WriteLine($"Cliente: {pedido.NomeCliente}");
+            Console.WriteLine($"Endereço: {pedido.Endereco}");
+            Console.WriteLine($"Valor: {pedido.CalcularValorTotal():C}");
+            Console.WriteLine($"Peso: {pedido.CalcularPesoTotal()} g");
+
             i = (i + 1) % array.Length;
+            posicao++;
         }
-        Console.WriteLine("]");
+
+        Console.WriteLine("----------------------------------------");
     }
 }

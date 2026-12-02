@@ -74,9 +74,15 @@ class Program
     {
         try
         {
+            // Carregar o catálogo de produtos a partir do arquivo CSV
             CatalogoProdutos catalogo = new CatalogoProdutos();
             catalogo.CarregarArq(@"C:\Users\vitor.fortunato\Desktop\TP-VITORFORTUNATO\bin\Debug\net10.0\produtos_catalogo.csv");
 
+            
+            Fila filaPedidos = new Fila();
+            int proximoIdPedido = 1;
+
+            // Menu de opções
             int opcao = 1000;
             Console.WriteLine("BEM VINDO AO TP SINISTRO, ESCOLHA AS OPCOES");
             while (opcao != 0)
@@ -87,6 +93,7 @@ class Program
                 Console.WriteLine("1- BUSCAR PRODUTO POR ID SKU");
                 Console.WriteLine("2- CADASTRAR PRODUTO");
                 Console.WriteLine("3- CADASTRAR PEDIDO");
+                Console.WriteLine("4- MOSTRAR FILA DE PEDIDOS");
                 Console.WriteLine("==================================");
                 Console.WriteLine();
                 opcao = int.Parse(Console.ReadLine());
@@ -117,9 +124,22 @@ class Program
                         break;
                     
                     case 3:
-                        Console.WriteLine("DIGITE O ID DO PEDIDO:");
-                        int idPedido=int.Parse(Console.ReadLine());
-                        CadastrarPedido(catalogo, idPedido);
+                        Pedido novoPedido = CadastrarPedido(catalogo, proximoIdPedido);
+                        if(novoPedido.TemItens())
+                        {
+                            filaPedidos.Inserir(novoPedido);
+                            Console.WriteLine($"PEDIDO {novoPedido.Id_Pedido} ADICIONADO À FILA COM SUCESSO!");
+                            proximoIdPedido++;
+                        }
+                        else
+                        {
+                            Console.WriteLine("PEDIDO NÃO FOI ADICIONADO À FILA, POIS NÃO POSSUI ITENS.");
+                        }
+                        break;
+
+                    case 4:
+                        Console.WriteLine("FILA DE PEDIDOS:");
+                        filaPedidos.Mostrar();
                         break;
 
                     default:
