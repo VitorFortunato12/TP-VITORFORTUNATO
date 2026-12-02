@@ -86,6 +86,7 @@ class Program
                 Console.WriteLine("0- SAIR");
                 Console.WriteLine("1- BUSCAR PRODUTO POR ID SKU");
                 Console.WriteLine("2- CADASTRAR PRODUTO");
+                Console.WriteLine("3- CADASTRAR PEDIDO");
                 Console.WriteLine("==================================");
                 Console.WriteLine();
                 opcao = int.Parse(Console.ReadLine());
@@ -113,6 +114,12 @@ class Program
 
                     case 2:
                         CadastrarProduto(catalogo);
+                        break;
+                    
+                    case 3:
+                        Console.WriteLine("DIGITE O ID DO PEDIDO:");
+                        int idPedido=int.Parse(Console.ReadLine());
+                        CadastrarPedido(catalogo, idPedido);
                         break;
 
                     default:

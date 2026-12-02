@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\vitor\\OneDrive\\Área de Trabalho\\TP-VITORFORTUNATO\\TP-VITORFORTUNATO.csproj": {}
+    "C:\\Users\\vitor.fortunato\\Desktop\\TP-VITORFORTUNATO\\TP-VITORFORTUNATO.csproj": {}
   },
   "projects": {
-    "C:\\Users\\vitor\\OneDrive\\Área de Trabalho\\TP-VITORFORTUNATO\\TP-VITORFORTUNATO.csproj": {
+    "C:\\Users\\vitor.fortunato\\Desktop\\TP-VITORFORTUNATO\\TP-VITORFORTUNATO.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\vitor\\OneDrive\\Área de Trabalho\\TP-VITORFORTUNATO\\TP-VITORFORTUNATO.csproj",
+        "projectUniqueName": "C:\\Users\\vitor.fortunato\\Desktop\\TP-VITORFORTUNATO\\TP-VITORFORTUNATO.csproj",
         "projectName": "TP-VITORFORTUNATO",
-        "projectPath": "C:\\Users\\vitor\\OneDrive\\Área de Trabalho\\TP-VITORFORTUNATO\\TP-VITORFORTUNATO.csproj",
-        "packagesPath": "C:\\Users\\vitor\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\vitor\\OneDrive\\Área de Trabalho\\TP-VITORFORTUNATO\\obj\\",
+        "projectPath": "C:\\Users\\vitor.fortunato\\Desktop\\TP-VITORFORTUNATO\\TP-VITORFORTUNATO.csproj",
+        "packagesPath": "C:\\Users\\vitor.fortunato\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\vitor.fortunato\\Desktop\\TP-VITORFORTUNATO\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\vitor\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\vitor.fortunato\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
