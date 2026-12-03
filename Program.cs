@@ -1,55 +1,111 @@
-﻿using System.Globalization;
-
-class Program
+﻿class Program
 {
+
+    static string LerEntrada()
+    {
+        string? entrada = Console.ReadLine();
+        if (entrada == null)
+        {
+            throw new EndOfStreamException();
+        }
+        return entrada.Trim();
+    }
+
+    static bool LerInteiroPositivo(string campo, out int valor)
+    {
+        if (!int.TryParse(LerEntrada(), out valor) || valor <= 0)
+        {
+            Console.WriteLine($"{campo}: digite um número inteiro maior que zero.");
+            return false;
+        }
+        return true;
+    }
+
+    static bool LerCampoProduto(string campo, out string valor)
+    {
+        Console.WriteLine($"DIGITE {campo.ToUpper()} DO PRODUTO:");
+        valor = LerEntrada();
+        if (valor == "" || valor.Contains(';'))
+        {
+            Console.WriteLine($"Preencha {campo} sem usar ponto e vírgula.");
+            return false;
+        }
+        return true;
+    }
 
     static void CadastrarProduto(CatalogoProdutos catalogo)
     {
-
-        Console.WriteLine("DIGITE O SKU DO PRODUTO:");
-        string sku = Console.ReadLine();
-
-        if (catalogo.ExisteSKU(sku) == true)
+        if (!LerCampoProduto("o SKU", out string sku))
         {
-            Console.WriteLine("SKU JA CADASTRADA!");
+            return;
         }
-        else
+        if (sku.Equals("SAIR", StringComparison.OrdinalIgnoreCase))
         {
-            Console.WriteLine("DIGITE O NOME DO PRODUTO:");
-            string nome = Console.ReadLine();
-            Console.WriteLine("DIGITE A CATEGORIA");
-            string categoria = Console.ReadLine();
-            Console.WriteLine("DIGITE O PREÇO");
-            double preco = double.Parse(Console.ReadLine());
-            Console.WriteLine("DIGITE O PESO");
-            int peso = int.Parse(Console.ReadLine());
-
-            Produto produto = new Produto(sku, nome, categoria, preco, peso);
-            catalogo.CadastrarProduto(produto);
-            Console.WriteLine("PRODUTO CADASTRADO COM SUCESSO!");
+            Console.WriteLine("SAIR é reservado para finalizar a seleção de itens.");
+            return;
         }
+        if (catalogo.ExisteSKU(sku))
+        {
+            Console.WriteLine("SKU JÁ CADASTRADO!");
+            return;
+        }
+        if (!LerCampoProduto("o nome", out string nome) ||
+            !LerCampoProduto("a categoria", out string categoria))
+        {
+            return;
+        }
+        Console.WriteLine("DIGITE O PREÇO");
+        if (!CatalogoProdutos.TentarLerPreco(LerEntrada(), out double preco))
+        {
+            Console.WriteLine("Preço inválido. Digite um número maior ou igual a zero, como 19,90.");
+            return;
+        }
+        Console.WriteLine("DIGITE O PESO");
+        if (!LerInteiroPositivo("Peso", out int peso))
+        {
+            return;
+        }
+
+        Produto produto = new Produto(sku, nome, categoria, preco, peso);
+        catalogo.CadastrarProduto(produto);
+        Console.WriteLine("PRODUTO CADASTRADO COM SUCESSO!");
     }
 
-    static Pedido CadastrarPedido(CatalogoProdutos catalogo, int idPedido)
+    static Pedido? CadastrarPedido(CatalogoProdutos catalogo, int idPedido)
     {
         Console.WriteLine("DIGITE O NOME DO CLIENTE:");
-        string nomeCliente = Console.ReadLine();
+        string nomeCliente = LerEntrada();
+        if (nomeCliente == "")
+        {
+            Console.WriteLine("Preencha o nome do cliente.");
+            return null;
+        }
         Console.WriteLine("DIGITE O ENDEREÇO DO CLIENTE:");
-        string endereco = Console.ReadLine();
+        string endereco = LerEntrada();
+        if (endereco == "")
+        {
+            Console.WriteLine("Preencha o endereço do cliente.");
+            return null;
+        }
 
         Pedido pedido = new Pedido(idPedido, nomeCliente, endereco);
 
         while (true)
         {
             Console.WriteLine("DIGITE O SKU DO PRODUTO (OU 'SAIR' PARA FINALIZAR):");
-            string sku = Console.ReadLine();
+            string sku = LerEntrada();
 
-            if (sku.ToUpper() == "SAIR")
+            if (sku.Equals("SAIR", StringComparison.OrdinalIgnoreCase))
             {
                 break;
             }
 
-            Produto produto = catalogo.BuscarPorId(sku);
+            if (sku == "")
+            {
+                Console.WriteLine("Digite um SKU ou SAIR.");
+                continue;
+            }
+            Produto? produto = catalogo.BuscarPorId(sku);
             if (produto == null)
             {
                 Console.WriteLine("PRODUTO NÃO ENCONTRADO!");
@@ -57,15 +113,14 @@ class Program
             }
 
             Console.WriteLine("DIGITE A QUANTIDADE:");
-            int quantidade = int.Parse(Console.ReadLine());
+            if (!LerInteiroPositivo("Quantidade", out int quantidade))
+            {
+                continue;
+            }
 
             ItemPedido itemPedido = new ItemPedido(produto, quantidade);
             pedido.AdicionarItemPedido(itemPedido);
         }
-
-        double valorTotal = pedido.CalcularValorTotal();
-        double pesoTotal = pedido.CalcularPesoTotal();
-        Console.WriteLine($"PEDIDO CADASTRADO COM SUCESSO! VALOR TOTAL: {valorTotal:C}, PESO TOTAL: {pesoTotal}g");
 
         return pedido;
     }
@@ -84,9 +139,8 @@ class Program
             int proximoIdPedido = 1;
 
             // Menu de opções
-            int opcao = 1000;
             Console.WriteLine("BEM VINDO AO TP SINISTRO, ESCOLHA AS OPCOES");
-            while (opcao != 0)
+            while (true)
             {
                 Console.WriteLine();
                 Console.WriteLine("==================================");
@@ -107,17 +161,26 @@ class Program
                 Console.WriteLine("14- BUSCAR PRODUTOS POR CATEGORIA");
                 Console.WriteLine("==================================");
                 Console.WriteLine();
-                opcao = int.Parse(Console.ReadLine());
+                if (!int.TryParse(LerEntrada(), out int opcao) || opcao < 0 || opcao > 14)
+                {
+                    Console.WriteLine("Opção inválida. Digite um número de 0 a 14.");
+                    continue;
+                }
 
                 switch (opcao)
                 {
                     case 0:
-                        break;
+                        return;
 
                     case 1:
                         Console.WriteLine("DIGITE O ID:");
-                        string resp = Console.ReadLine()?.Trim(); // Remove espaços extras nas pontas
-                        Produto result = catalogo.BuscarPorId(resp);
+                        string resp = LerEntrada();
+                        if (resp == "")
+                        {
+                            Console.WriteLine("Digite um SKU para buscar.");
+                            break;
+                        }
+                        Produto? result = catalogo.BuscarPorId(resp);
 
                         if (result != null)
                         {
@@ -135,11 +198,16 @@ class Program
                         break;
 
                     case 3:
-                        Pedido novoPedido = CadastrarPedido(catalogo, proximoIdPedido);
+                        Pedido? novoPedido = CadastrarPedido(catalogo, proximoIdPedido);
+                        if (novoPedido == null)
+                        {
+                            break;
+                        }
                         if (novoPedido.TemItens())
                         {
                             filaPedidos.Inserir(novoPedido);
                             Console.WriteLine($"PEDIDO {novoPedido.Id_Pedido} ADICIONADO À FILA COM SUCESSO!");
+                            Console.WriteLine($"VALOR TOTAL: {novoPedido.CalcularValorTotal():C}, PESO TOTAL: {novoPedido.CalcularPesoTotal()}g");
                             proximoIdPedido++;
                         }
                         else
@@ -172,7 +240,7 @@ class Program
                         Console.WriteLine("2- PESO DO PEDIDO (MENOR PARA O MAIOR)");
                         Console.WriteLine("3- VALOR DO PEDIDO (MENOR PARA O MAIOR)");
 
-                        if (!int.TryParse(Console.ReadLine(), out int ordemRota) ||
+                        if (!int.TryParse(LerEntrada(), out int ordemRota) ||
                             ordemRota < 0 || ordemRota > 3)
                         {
                             Console.WriteLine("Opção de ordenação inválida.");
@@ -184,16 +252,23 @@ class Program
 
                     case 7:
                         Console.WriteLine("DIGITE O ID DO PEDIDO PARA ALTERAR A PRIORIDADE:");
-                        int idPedido = int.Parse(Console.ReadLine());
+                        if (!LerInteiroPositivo("ID", out int idPedido))
+                        {
+                            break;
+                        }
                         Console.WriteLine("DIGITE 1 PARA SUBIR PRIORIDADE OU 2 PARA DESCER PRIORIDADE:");
-                        int acao = int.Parse(Console.ReadLine());
+                        if (!int.TryParse(LerEntrada(), out int acao) || acao < 1 || acao > 2)
+                        {
+                            Console.WriteLine("Opção de prioridade inválida. Digite 1 ou 2.");
+                            break;
+                        }
 
-                        bool sucesso = false;
+                        bool sucesso;
                         if (acao == 1)
                         {
                             sucesso = rotaEntrega.SubirPrioridade(idPedido);
                         }
-                        else if (acao == 2)
+                        else
                         {
                             sucesso = rotaEntrega.DescerPrioridade(idPedido);
                         }
@@ -222,15 +297,17 @@ class Program
 
                     case 11:
                         Console.WriteLine("DIGITE O ID DO PEDIDO PARA BUSCAR:");
-                        int idBusca = int.Parse(Console.ReadLine());
+                        if (!LerInteiroPositivo("ID", out int idBusca))
+                        {
+                            break;
+                        }
                         rotaEntrega.BuscarPedido(idBusca);
                         break;
 
                     case 12:
                         Console.WriteLine("DIGITE O ID DO PEDIDO PARA REMOVER:");
-                        if (!int.TryParse(Console.ReadLine(), out int idRemocao) || idRemocao <= 0)
+                        if (!LerInteiroPositivo("ID", out int idRemocao))
                         {
-                            Console.WriteLine("ID inválido.");
                             break;
                         }
                         rotaEntrega.RemoverPedido(idRemocao);
@@ -242,7 +319,7 @@ class Program
 
                     case 14:
                         Console.WriteLine("DIGITE A CATEGORIA PARA BUSCAR PRODUTOS:");
-                        var categoriaBusca = Console.ReadLine();
+                        string categoriaBusca = LerEntrada();
 
                         if (string.IsNullOrWhiteSpace(categoriaBusca))
                         {
@@ -261,7 +338,7 @@ class Program
                         Console.WriteLine("0- ORDEM ORIGINAL");
                         Console.WriteLine("1- NOME DO PRODUTO (A-Z)");
 
-                        if (!int.TryParse(Console.ReadLine(), out int ordemProdutos) ||
+                        if (!int.TryParse(LerEntrada(), out int ordemProdutos) ||
                             ordemProdutos < 0 || ordemProdutos > 1)
                         {
                             Console.WriteLine("Opção de ordenação inválida.");
@@ -281,21 +358,20 @@ class Program
                                 $"Preço: {produto.Preco:C} | Peso: {produto.Gramas} g");
                         }
                         break;
-
-
-                    default:
-                        Console.WriteLine("Opcao Invalida");
-                        break;
                 }
             }
         }
-        catch (FileNotFoundException)
+        catch (EndOfStreamException)
         {
-            Console.WriteLine("Arquivo não encontrado.");
+            Console.WriteLine("Entrada encerrada.");
+        }
+        catch (FileNotFoundException ex)
+        {
+            Console.WriteLine($"Arquivo do catálogo não encontrado: {ex.FileName}");
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Ocorreu um erro: {ex.ToString()}");
+            Console.WriteLine($"Ocorreu um erro: {ex.Message}");
         }
     }
 }

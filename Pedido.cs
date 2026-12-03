@@ -38,8 +38,13 @@ class Pedido
         {
             for(int i=0; i < itens.Count; i++)
             {
-                if(itens[i].Produto.Id == itemPedido.Produto.Id)
+                if (string.Equals(itens[i].Produto.Id, itemPedido.Produto.Id, StringComparison.OrdinalIgnoreCase))
                 {
+                    if (itemPedido.Quantidade > int.MaxValue - itens[i].Quantidade)
+                    {
+                        Console.WriteLine("A quantidade total deste SKU ultrapassa o limite de int. A quantidade anterior foi mantida.");
+                        return;
+                    }
                     itens[i].Quantidade = itens[i].Quantidade + itemPedido.Quantidade;
                     return;
                 }
@@ -58,9 +63,9 @@ class Pedido
         return total;
     }
 
-    public double CalcularPesoTotal()
+    public decimal CalcularPesoTotal()
     {
-        double total = 0;
+        decimal total = 0;
         foreach (ItemPedido item in itens)
         {
             total += item.CalcularPesoTotal();

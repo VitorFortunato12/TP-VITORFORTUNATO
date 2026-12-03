@@ -16,6 +16,7 @@ class RotaEntrega
     public void AdicionarPedido(Pedido pedido)
     {
         listaPedidos.InserirFim(pedido);
+        log.Registrar($"PEDIDO DESPACHADO | {pedido.Id_Pedido} | {pedido.Endereco}");
     }
 
     public void Avancar()

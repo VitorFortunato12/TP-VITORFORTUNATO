@@ -28,9 +28,8 @@ class ItemPedido
         return result;
     }
 
-    public int CalcularPesoTotal()
+    public long CalcularPesoTotal()
     {
-        int result = produto.Gramas * quantidade;
-        return result;
+        return (long)produto.Gramas * quantidade;
     }
-}    
+}

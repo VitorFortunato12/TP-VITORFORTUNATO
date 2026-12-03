@@ -1,26 +1,32 @@
 class Fila
 {
-    private Pedido[] array;
+    private Pedido[] array = Array.Empty<Pedido>();
     private int primeiro, ultimo;
-    private LogLogistica log;
+    private LogLogistica log = new LogLogistica();
 
     public Fila() { Inicializar(5); }
     public Fila(int tamanho)
     {
         Inicializar(tamanho);
-        this.log = new LogLogistica();
     }
     public void Inicializar(int tamanho)
     {
         array = new Pedido[tamanho + 1];
         primeiro = ultimo = 0;
-        this.log = new LogLogistica();
     }
     public void Inserir(Pedido x)
     {
         if (((ultimo + 1) % array.Length) == primeiro)
         {
-            throw new Exception("Erro!");
+            int quantidade = array.Length - 1;
+            Pedido[] novoArray = new Pedido[array.Length + Math.Max(1, quantidade)];
+            for (int i = 0; i < quantidade; i++)
+            {
+                novoArray[i] = array[(primeiro + i) % array.Length];
+            }
+            array = novoArray;
+            primeiro = 0;
+            ultimo = quantidade;
         }
         array[ultimo] = x;
         ultimo = (ultimo + 1) % array.Length;
