@@ -103,6 +103,8 @@ class Program
                 Console.WriteLine("10- CONFIRMAR ENTREGA");
                 Console.WriteLine("11- BUSCAR PEDIDO POR ID NA ROTA DE ENTREGA");
                 Console.WriteLine("12- REMOVER PEDIDO DA ROTA");
+                Console.WriteLine("13- CONSULTAR HISTÓRICO DA ROTA");
+                Console.WriteLine("14- BUSCAR PRODUTOS POR CATEGORIA");
                 Console.WriteLine("==================================");
                 Console.WriteLine();
                 opcao = int.Parse(Console.ReadLine());
@@ -221,6 +223,37 @@ class Program
                         }
                         rotaEntrega.RemoverPedido(idRemocao);
                         break;
+
+                    case 13:
+                        rotaEntrega.MostrarHistorico();
+                        break;
+
+                    case 14:
+                        Console.WriteLine("DIGITE A CATEGORIA PARA BUSCAR PRODUTOS:");
+                        var categoriaBusca = Console.ReadLine();
+
+                        if (string.IsNullOrWhiteSpace(categoriaBusca))
+                        {
+                            Console.WriteLine("Digite uma categoria válida.");
+                            break;
+                        }
+
+                        List<Produto> produtosEncontrados = catalogo.BuscarPorCategoria(categoriaBusca);
+
+                        if (produtosEncontrados.Count == 0)
+                        {
+                            Console.WriteLine("Nenhum produto encontrado nessa categoria.");
+                            break;
+                        }
+
+                        foreach (Produto produto in produtosEncontrados)
+                        {
+                            Console.WriteLine(
+                                $"SKU: {produto.Id} | Nome: {produto.Nome} | " +
+                                $"Preço: {produto.Preco:C} | Peso: {produto.Gramas} g");
+                        }
+                        break;
+
 
                     default:
                         Console.WriteLine("Opcao Invalida");

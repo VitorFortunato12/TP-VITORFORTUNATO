@@ -8,6 +8,7 @@ class CatalogoProdutos
     private LogLogistica log = new LogLogistica();
 
     private string caminho;
+    private AvlCategorias avlCategorias;
 
     public CatalogoProdutos()
     {
@@ -19,6 +20,7 @@ class CatalogoProdutos
     {
         this.caminho = arq;
         string[] linhas = File.ReadAllLines(arq);
+        this.avlCategorias = new AvlCategorias();
         catalogo = new Dictionary<string, Produto>();
 
         for (int i = 1; i < linhas.Length; i++)
@@ -30,6 +32,7 @@ class CatalogoProdutos
 
             Produto produto = new Produto(campos[0], campos[1], campos[2], preco, peso);
             catalogo.Add(produto.Id, produto);
+            avlCategorias.Inserir(produto);
         }
     }
 
@@ -62,5 +65,10 @@ class CatalogoProdutos
         File.AppendAllText(caminho, linha + Environment.NewLine);
         catalogo.Add(produto.Id, produto);
         log.Registrar($"PRODUTO CADASTRADO | {produto.Id} | {produto.Nome}");
+    }
+
+    public List<Produto> BuscarPorCategoria(string categoria)
+    {
+        return avlCategorias.Buscar(categoria);
     }
 }

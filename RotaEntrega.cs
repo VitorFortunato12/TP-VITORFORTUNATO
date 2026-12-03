@@ -144,4 +144,8 @@ class RotaEntrega
         log.Registrar($"ROTA ALTERADA | PEDIDO {pedidoRemovido.Id_Pedido} | REMOVIDO");
         Console.WriteLine($"Pedido {pedidoRemovido.Id_Pedido} removido da rota.");
     }
+    public void MostrarHistorico()
+    {
+        historico.Mostrar();
+    }
 }

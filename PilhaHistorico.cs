@@ -56,4 +56,19 @@ class PilhaHistorico
 
         return pedido;
     }
+    public void Mostrar()
+    {
+        if (EstaVazia())
+        {
+            Console.WriteLine("Não há paradas no histórico.");
+            return;
+        }
+
+        Console.WriteLine("Histórico da rota, da parada mais recente à mais antiga:");
+
+        for (No no = topo; no != null; no = no.Proximo)
+        {
+            Console.WriteLine($"Pedido {no.Pedido.Id_Pedido} | {no.Pedido.Endereco}");
+        }
+    }
 }
