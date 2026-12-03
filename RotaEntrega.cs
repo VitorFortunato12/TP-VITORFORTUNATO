@@ -67,7 +67,7 @@ class RotaEntrega
 
         Console.WriteLine("Não há parada anterior no histórico.");
     }
-    public void MostrarRota()
+    public void MostrarRota(int criterio = 0)
     {
         if (listaPedidos.EstaVazia())
         {
@@ -75,10 +75,39 @@ class RotaEntrega
             return;
         }
 
+        List<Pedido> pedidos = listaPedidos.CopiarPedidos();
+
+        switch (criterio)
+        {
+            case 1:
+                MergeSort.Ordenar(pedidos, (a, b) =>
+                    string.Compare(a.NomeCliente, b.NomeCliente,
+                        StringComparison.CurrentCultureIgnoreCase));
+                break;
+
+            case 2:
+                MergeSort.Ordenar(pedidos, (a, b) =>
+                    a.CalcularPesoTotal().CompareTo(b.CalcularPesoTotal()));
+                break;
+
+            case 3:
+                MergeSort.Ordenar(pedidos, (a, b) =>
+                    a.CalcularValorTotal().CompareTo(b.CalcularValorTotal()));
+                break;
+        }
+
         Console.WriteLine($"Rota de Entrega - Entregador: {nomeEntregador}");
         Console.WriteLine("----------------------------------------");
 
-        listaPedidos.Mostrar();
+        for (int i = 0; i < pedidos.Count; i++)
+        {
+            Pedido pedido = pedidos[i];
+
+            Console.WriteLine(
+                $"{i + 1}. Pedido {pedido.Id_Pedido} | Cliente: {pedido.NomeCliente} | " +
+                $"Endereço: {pedido.Endereco} | Peso: {pedido.CalcularPesoTotal()} g | " +
+                $"Valor: {pedido.CalcularValorTotal():C}");
+        }
     }
 
     public bool SubirPrioridade(int idPedido)

@@ -76,7 +76,7 @@ class Program
         {
             // Carregar o catálogo de produtos a partir do arquivo CSV
             CatalogoProdutos catalogo = new CatalogoProdutos();
-            catalogo.CarregarArq(@"C:\Users\vitor\OneDrive\Área de Trabalho\TP-VITORFORTUNATO\bin\Debug\net10.0\produtos_catalogo.csv");
+            catalogo.CarregarArq(Path.Combine(Directory.GetCurrentDirectory(), "produtos_catalogo.csv"));
 
             RotaEntrega rotaEntrega = new RotaEntrega("João Silva");
 
@@ -167,7 +167,19 @@ class Program
                         break;
 
                     case 6:
-                        rotaEntrega.MostrarRota();
+                        Console.WriteLine("0- ORDEM ORIGINAL DA ROTA");
+                        Console.WriteLine("1- NOME DO CLIENTE (A-Z)");
+                        Console.WriteLine("2- PESO DO PEDIDO (MENOR PARA O MAIOR)");
+                        Console.WriteLine("3- VALOR DO PEDIDO (MENOR PARA O MAIOR)");
+
+                        if (!int.TryParse(Console.ReadLine(), out int ordemRota) ||
+                            ordemRota < 0 || ordemRota > 3)
+                        {
+                            Console.WriteLine("Opção de ordenação inválida.");
+                            break;
+                        }
+
+                        rotaEntrega.MostrarRota(ordemRota);
                         break;
 
                     case 7:
@@ -244,6 +256,22 @@ class Program
                         {
                             Console.WriteLine("Nenhum produto encontrado nessa categoria.");
                             break;
+                        }
+
+                        Console.WriteLine("0- ORDEM ORIGINAL");
+                        Console.WriteLine("1- NOME DO PRODUTO (A-Z)");
+
+                        if (!int.TryParse(Console.ReadLine(), out int ordemProdutos) ||
+                            ordemProdutos < 0 || ordemProdutos > 1)
+                        {
+                            Console.WriteLine("Opção de ordenação inválida.");
+                            break;
+                        }
+
+                        if (ordemProdutos == 1)
+                        {
+                            MergeSort.Ordenar(produtosEncontrados, (a, b) =>
+                                string.Compare(a.Nome, b.Nome, StringComparison.CurrentCultureIgnoreCase));
                         }
 
                         foreach (Produto produto in produtosEncontrados)

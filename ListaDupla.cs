@@ -318,4 +318,16 @@ class ListaDupla
 
         return null;
     }
+
+    public List<Pedido> CopiarPedidos()
+    {
+        List<Pedido> copia = new List<Pedido>();
+
+        for (NoRota no = primeiro.Proximo; no != null; no = no.Proximo)
+        {
+            copia.Add(no.Pedido);
+        }
+
+        return copia;
+    }
 }
