@@ -6,7 +6,6 @@ class ListaDupla
     private NoRota ultimo;
     private NoRota atual;
     private int quantidade;
-
     private LogLogistica log;
 
     public ListaDupla()
@@ -15,6 +14,7 @@ class ListaDupla
         ultimo = primeiro;
         atual = null;
         quantidade = 0;
+        log = new LogLogistica();
     }
 
     public int Tamanho()
@@ -73,11 +73,6 @@ class ListaDupla
         else
         {
             novo.Proximo.Anterior = novo;
-        }
-
-        if (EstaVazia())
-        {
-            atual = novo;
         }
 
         quantidade++;
@@ -167,6 +162,16 @@ class ListaDupla
         return null;
     }
 
+    public bool Iniciar()
+    {
+        if (atual == null)
+        {
+            atual = primeiro.Proximo;
+        }
+
+        return atual != null;
+    }
+
     public Pedido PedidoAtual()
     {
         if (atual == null)
@@ -224,8 +229,8 @@ class ListaDupla
                 {
                     atual = no;
                 }
-                log.Registrar($"ROTA ALTERADA | PEDIDO {idPedido} | SUBIU NA PRIORIDADE");
 
+                log.Registrar($"ROTA ALTERADA | PEDIDO {idPedido} | SUBIU NA PRIORIDADE");
                 return true;
             }
         }
@@ -258,6 +263,7 @@ class ListaDupla
                 {
                     atual = no;
                 }
+
                 log.Registrar($"ROTA ALTERADA | PEDIDO {idPedido} | DESCEU NA PRIORIDADE");
                 return true;
             }
@@ -281,5 +287,19 @@ class ListaDupla
             Console.WriteLine($"{posicao}. Pedido {no.Pedido.Id_Pedido} | {no.Pedido.Endereco}");
             posicao++;
         }
+    }
+
+    public bool PosicionarEm(int idPedido)
+    {
+        for (NoRota no = primeiro.Proximo; no != null; no = no.Proximo)
+        {
+            if (no.Pedido.Id_Pedido == idPedido)
+            {
+                atual = no;
+                return true;
+            }
+        }
+
+        return false;
     }
 }

@@ -98,6 +98,8 @@ class Program
                 Console.WriteLine("5- DESPACHAR PRÓXIMO PEDIDO");
                 Console.WriteLine("6- MOSTRAR ROTA DE ENTREGA");
                 Console.WriteLine("7- ALTERAR PRIORIDADE NA ROTA DE ENTREGA:");
+                Console.WriteLine("8- AVANÇAR NA ROTA DE ENTREGA");
+                Console.WriteLine("9- DESFAZER ÚLTIMA AÇÃO NA ROTA DE ENTREGA");
                 Console.WriteLine("==================================");
                 Console.WriteLine();
                 opcao = int.Parse(Console.ReadLine());
@@ -187,6 +189,14 @@ class Program
                         {
                             Console.WriteLine($"NÃO FOI POSSÍVEL ALTERAR A PRIORIDADE DO PEDIDO {idPedido}. VERIFIQUE SE O ID ESTÁ CORRETO.");
                         }
+                        break;
+                    
+                    case 8:
+                        rotaEntrega.Avancar();
+                        break;
+                    
+                    case 9:
+                        rotaEntrega.Desfazer();
                         break;
 
                     default:
