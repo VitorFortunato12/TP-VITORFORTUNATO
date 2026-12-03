@@ -302,4 +302,20 @@ class ListaDupla
 
         return false;
     }
+    public Pedido RemoverPorId(int idPedido)
+    {
+        int posicao = 0;
+
+        for (NoRota no = primeiro.Proximo; no != null; no = no.Proximo)
+        {
+            if (no.Pedido.Id_Pedido == idPedido)
+            {
+                return Remover(posicao);
+            }
+
+            posicao++;
+        }
+
+        return null;
+    }
 }

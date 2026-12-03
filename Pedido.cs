@@ -4,6 +4,7 @@ class Pedido
     private string nomeCliente;
     private string endereco;
     private List<ItemPedido> itens;
+    private bool entregue;
 
      public Pedido(int id_pedido, string nomeCliente, string endereco)
     {
@@ -11,6 +12,7 @@ class Pedido
         this.id_pedido = id_pedido;
         this.nomeCliente = nomeCliente;
         this.itens = new List<ItemPedido>();
+        this.entregue = false;
     }
 
     public int Id_Pedido
@@ -69,5 +71,15 @@ class Pedido
     public bool TemItens()
     {
         return itens.Count > 0;
+    }
+
+    public void MarcarComoEntregue()
+    {
+        entregue = true;
+    }
+
+    public bool Entregue
+    {
+        get { return entregue; }
     }
 }
