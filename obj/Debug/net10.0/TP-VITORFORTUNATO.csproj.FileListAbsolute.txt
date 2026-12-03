@@ -28,3 +28,4 @@ C:\Users\vitor\OneDrive\Área de Trabalho\TP-VITORFORTUNATO\obj\Debug\net10.0\re
 C:\Users\vitor\OneDrive\Área de Trabalho\TP-VITORFORTUNATO\obj\Debug\net10.0\TP-VITORFORTUNATO.pdb
 C:\Users\vitor\OneDrive\Área de Trabalho\TP-VITORFORTUNATO\obj\Debug\net10.0\TP-VITORFORTUNATO.genruntimeconfig.cache
 C:\Users\vitor\OneDrive\Área de Trabalho\TP-VITORFORTUNATO\obj\Debug\net10.0\ref\TP-VITORFORTUNATO.dll
+C:\Users\vitor\OneDrive\Área de Trabalho\TP-VITORFORTUNATO\bin\Debug\net10.0\produtos_catalogo.csv

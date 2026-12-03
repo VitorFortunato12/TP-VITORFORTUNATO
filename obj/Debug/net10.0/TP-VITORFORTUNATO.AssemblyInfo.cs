@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TP-VITORFORTUNATO")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8ed3f11ab15bcd18992ef46f9c0d508432c4b630")]
 [assembly: System.Reflection.AssemblyProductAttribute("TP-VITORFORTUNATO")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TP-VITORFORTUNATO")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,5 +1,6 @@
 class RotaEntrega
 {
+
     private string nomeEntregador;
     private ListaDupla listaPedidos;
     private PilhaHistorico historico;
